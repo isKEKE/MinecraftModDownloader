@@ -41,12 +41,13 @@ class ModrinthDownloader(Crawler):
 
         logger.info(f"Saved: {os.path.abspath(filepath)}")
 
-    def run(self) -> None:
+    def run(self) -> bool:
         self.send()
         self.set_version_link()
         self.send()
         self.parse()
         if self.url is None:
-            return
+            return False
         self.send()
         self.save_to_local()
+        return True
